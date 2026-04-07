@@ -1,0 +1,195 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1.5rem;
+  height: 62px;
+  backdrop-filter: blur(12px);
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.backBtn {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s;
+}
+.backBtn:hover {
+  background: var(--bg4);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Syne', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  background: none;
+  border: none;
+  transition: color 0.18s;
+  padding: 0;
+}
+.logo:hover { color: var(--accent); }
+.logo svg { color: var(--accent); }
+.logo em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+/* SEARCH */
+.searchWrap {
+  flex: 1;
+  max-width: 560px;
+  position: relative;
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  background: var(--bg3);
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  padding: 0 0.9rem;
+  gap: 0.6rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.searchBox:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.searchIcon { color: var(--text3); flex-shrink: 0; }
+
+.spinner {
+  width: 16px; height: 16px;
+  border: 2px solid var(--border2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 0.93rem;
+  padding: 0.65rem 0;
+}
+.input::placeholder { color: var(--text3); }
+
+.clearBtn {
+  background: none;
+  border: none;
+  color: var(--text3);
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 4px;
+  transition: color 0.15s;
+}
+.clearBtn:hover { color: var(--text); }
+
+/* DROPDOWN */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0; right: 0;
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 13px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  z-index: 300;
+  animation: fadeIn 0.15s ease;
+  max-height: 420px;
+  overflow-y: auto;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+.dropItem {
+  width: 100%;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  transition: background 0.12s;
+  gap: 1rem;
+}
+.dropItem:last-child { border-bottom: none; }
+.dropItem:hover { background: var(--bg3); }
+
+.dropLeft { display: flex; flex-direction: column; gap: 0.1rem; }
+.dropSym { font-size: 0.82rem; font-weight: 500; color: var(--accent); }
+.dropName { font-size: 0.9rem; color: var(--text); }
+.dropExch {
+  font-size: 0.72rem;
+  background: var(--bg4);
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  border-radius: 20px;
+  color: var(--text3);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.dropEmpty {
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--text3);
+  font-size: 0.9rem;
+}
+
+/* RIGHT */
+.right { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+
+.themeBtn {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.18s;
+}
+.themeBtn:hover {
+  background: var(--bg4);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .header { padding: 0 1rem; gap: 0.6rem; }
+  .logo span { display: none; }
+  .logo { gap: 0; }
+}
